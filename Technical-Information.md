@@ -100,4 +100,11 @@ It would be transformed into the following Indicative event:
 
 ### Batching
 
-In progress
+The Lambda does not process the records one by one. Instead, it uses features of Kinesis and Indicative REST API
+to both read and write the events in batches. You can set the maximum batch size when creating the function. Note that there is no minimum batch size, so the lambda can be triggered with less records than configured.
+
+### Error handling
+
+During mapping of events into Indicative event format, a failure of one event does not mean a failure of the whole batch.
+Each failed case is separately logged into *CloudWatch*, while the rest are successfully submitted to Indicative.
+Any HTTP errors are also logged into *CloudWatch*. As of version `0.1`, there is no retry mechanism built-in.
