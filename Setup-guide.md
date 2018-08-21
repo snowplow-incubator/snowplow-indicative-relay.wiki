@@ -1,5 +1,3 @@
-## Setup guide
-
 Please follow these steps to setup the Snowplow Indicative Relay on AWS Lambda:
 
 ### 1. Create an IAM role for the Lambda
