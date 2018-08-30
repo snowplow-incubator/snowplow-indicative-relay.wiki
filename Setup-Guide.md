@@ -7,7 +7,7 @@ copy the API Key. Save it, you will need it later.
 
 ![Getting API key from Indicative](https://i.imgur.com/D9RGCrD.png)
 
-## 2. Create an IAM role for the Lambda
+## 2. Create an IAM Role for the Lambda
 
 Your AWS Lambda needs to have an Execution Role that allows it to use the Kinesis Stream and CloudWatch.
 Open the AWS Management Console and follow these steps:
