@@ -40,28 +40,37 @@ Take a look at [this table][hosted-assets-table] to pick the right bucket name f
 
 ![Creating the Lambda - part 2](https://i.imgur.com/lQPlvMe.png)
 
-3. TODO: Add Indicative Key
+3. Below *Function code* settings you will find a section called *Environment variables*. In the first row, first
+column (the key) type `INDICATIVE_API_KEY`. In the second column (the value) paste your API Key obtained in
+the beginning of this guide.
+
+![Creating the Lambda - part 3](https://i.imgur.com/H5ztjQs.png)
 
 4. Scroll down a bit and take a look at the *Basic settings* box. There you can set memory and timeout limits for
 the Lambda. We recommend setting 256 MB of memory or higher (on AWS Lambda the CPU performance scales linearly with the amount of memory). The timeout should be set quite high - we recommend one and half minute - because of so-called *JVM cold starts*. The cold starts happen when the Lambda function is invoked for the first time on a new instance and it can take a significant amount of time.
 
-![Creating the Lambda - part 3](https://i.imgur.com/PQHaDbm.png)
+![Creating the Lambda - part 4](https://i.imgur.com/PQHaDbm.png)
 
 5. Now let's add our enriched Kinesis stream as an event source for the function. From the list of triggers in the
 *Designer* configuration up top, choose *Kinesis*.
 
-![Creating the Lambda - part 4](https://i.imgur.com/iztNTKx.png)
+![Creating the Lambda - part 5](https://i.imgur.com/iztNTKx.png)
 
    Take a look at the *Configure triggers* section which just appeared below. Choose your Kinesis stream that contains Snowplow enriched events. Set the batch size to your liking - 100 is a reasonable setting.
 Note that this a *maximum* batch size, the function can be triggered with less records. For the starting
 position we recommend *Trim horizon*, which starts processing the stream from an observable start.
 Click *Add* button to finish the trigger configuration. Make sure *Enable trigger* is selected.
 
-![Creating the Lambda - part 5](https://i.imgur.com/2UMV5nP.png)
+![Creating the Lambda - part 6](https://i.imgur.com/2UMV5nP.png)
 
 6. Save the changes by clicking the *Save* button in the top-right part of the page.
 
 ## 4. Observe the events in Indicative
+
+After a while the events should start flowing into Indicative. You can go *Settings -> Events and Properties* to
+see incoming event types, change their labels, descriptions and categories.
+
+![Observe - events and properties](https://i.imgur.com/DLoBvaV.png)
 
 [hosted-assets]: https://github.com/snowplow/snowplow/wiki/Hosted-assets#62-snowplow-indicative-relay
 [hosted-assets-table]: https://github.com/snowplow/snowplow/wiki/Hosted-assets#7-s3-hosted-asset-bucket-per-region
