@@ -1,11 +1,28 @@
 Please follow these steps to setup the Snowplow Indicative Relay on AWS Lambda:
 
-### 1. Create an IAM role for the Lambda
+## 1. Create an IAM role for the Lambda
 
 Your AWS Lambda needs to have an Execution Role that allows it to use the Kinesis Stream and CloudWatch.
-To create one please follow [the official AWS tutorial][aws-tutorial].
+Open the AWS Management Console and follow these steps:
 
-### 2. Create the Lambda function
+1. Go to IAM Management in the Console, choose *Roles* from the sidebar, then click *Create role*.
+2. As shown in the screenshot below, for the type of trusted entity select *AWS Service* and for the service that will use this role choose *Lambda*.
+![IAM Role creation - Part 1](https://i.imgur.com/Renefna.png)
+
+3. Now you need to choose a permission policy for the role. The Lambda needs to have read access to Kinesis and write access to CloudWatch logs - for that we will choose *AWSLambdaKinesisExecutionRole*.
+![IAM Role creation - Part 2](https://i.imgur.com/w8HcKWB.png)
+
+4. On the next screen provide a name for the newly created role, then click *Create role* to finish the process.
+
+## 2. Create the Lambda function
+
+As with the IAM Role, we will be using the AWS Console to get our Lambda function up and running.
+
+1. On the Console navigate to `Lambda` section and click `Create a function`. Runtime should be *Java 8*.
+In the *Role* dropdown pick *Choose an existing role*, then in the dropdown below choose the name of the role you
+have created in the previous part of the guide. Click *Create function*.
+![Creating the Lambda - part 1](https://i.imgur.com/6oirJhz.png)
+
 The Lambda function can be created either directly through AWS Console or through other tools like the AWS CLI.
 Recommended memory setting is 256 MB. Also, please set a high timeout value, 60 seconds should be safe. This is required because of the so-called *cold start* of the JVM, which happens when the function is called for the first time
 on a new instance.
