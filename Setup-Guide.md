@@ -2,7 +2,10 @@ Please follow these steps to setup the Snowplow Indicative Relay on AWS Lambda:
 
 ## 1. Obtain an API key from Indicative
 
-TODO
+Login to Indicative. Then from the sidebar choose *Settings* and then *Integrations*. Then select *HTTP/REST* and
+copy the API Key. Save it, you will need it later.
+
+![Getting API key from Indicative](https://i.imgur.com/D9RGCrD.png)
 
 ## 2. Create an IAM role for the Lambda
 
@@ -52,9 +55,9 @@ the Lambda. We recommend setting 256 MB of memory or higher (on AWS Lambda the C
    Take a look at the *Configure triggers* section which just appeared below. Choose your Kinesis stream that contains Snowplow enriched events. Set the batch size to your liking - 100 is a reasonable setting.
 Note that this a *maximum* batch size, the function can be triggered with less records. For the starting
 position we recommend *Trim horizon*, which starts processing the stream from an observable start.
-Click *Add* button to finish the trigger configuration.
+Click *Add* button to finish the trigger configuration. Make sure *Enable trigger* is selected.
 
-![Creating the Lambda - part 4](https://i.imgur.com/2UMV5nP.png)
+![Creating the Lambda - part 5](https://i.imgur.com/2UMV5nP.png)
 
 6. Save the changes by clicking the *Save* button in the top-right part of the page.
 
