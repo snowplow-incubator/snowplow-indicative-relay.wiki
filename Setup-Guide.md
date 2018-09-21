@@ -1,8 +1,12 @@
 Please follow these steps to setup the Snowplow Indicative Relay on AWS Lambda:
 
-## 1. Obtain an API key from Indicative
+## 1. Create your Indicative account
 
+If you do not have an Indicative account, go to http://app.indicative.com/login/#/register to create an account.
 
+![Creating an Indicative account](https://support.indicative.com/hc/article_attachments/360011095192/sp1.png)
+
+## 2. Obtain an API key from Indicative
 
 - If you are a new Indicative user, go to https://app.indicative.com/#/onboarding/snowplow. Then select *Snowplow* and copy the API Key. Save it, you will need it later.
 
@@ -13,7 +17,7 @@ Please follow these steps to setup the Snowplow Indicative Relay on AWS Lambda:
 ![Getting API key from Indicative 2](https://support.indicative.com/hc/article_attachments/360011095552/sp11.png)
 
 
-## 2. Create an IAM Role for the Lambda
+## 3. Create an IAM Role for the Lambda
 
 Your AWS Lambda needs to have an Execution Role that allows it to use the Kinesis Stream and CloudWatch.
 Open the AWS Management Console and follow these steps:
@@ -29,7 +33,7 @@ Open the AWS Management Console and follow these steps:
 
 4. On the next screen provide a name for the newly created role, then click *Create role* to finish the process.
 
-## 3. Create the Lambda function
+## 4. Create the Lambda function
 
 As with the IAM Role, we will be using the AWS Console to get our Lambda function up and running.
 
@@ -71,7 +75,7 @@ Click *Add* button to finish the trigger configuration. Make sure *Enable trigge
 
 6. Save the changes by clicking the *Save* button in the top-right part of the page.
 
-## 4. Observe the events in Indicative
+## 5. Observe the events in Indicative
 
 After a while the events should start flowing into Indicative. You can go *Settings -> Events and Properties* to
 see incoming event types, change their labels, descriptions and categories.
