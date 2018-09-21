@@ -2,10 +2,16 @@ Please follow these steps to setup the Snowplow Indicative Relay on AWS Lambda:
 
 ## 1. Obtain an API key from Indicative
 
-Login to Indicative. Then from the sidebar choose *Settings* and then *Integrations*. Then select *HTTP/REST* and
-copy the API Key. Save it, you will need it later.
 
-![Getting API key from Indicative](https://i.imgur.com/D9RGCrD.png)
+
+- If you are a new Indicative user, go to https://app.indicative.com/#/onboarding/snowplow. Then select *Snowplow* and copy the API Key. Save it, you will need it later.
+
+![Getting API key from Indicative](https://support.indicative.com/hc/article_attachments/360011095592/sp10.png)
+
+- If you want to send data to an existing project, go to https://app.indicative.com/#/account/projects
+
+![Getting API key from Indicative 2](https://support.indicative.com/hc/article_attachments/360011095552/sp11.png)
+
 
 ## 2. Create an IAM Role for the Lambda
 
