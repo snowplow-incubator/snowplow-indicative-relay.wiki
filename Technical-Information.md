@@ -107,4 +107,4 @@ to both read and write the events in batches. You can set the maximum batch size
 
 During mapping of events into Indicative event format, a failure of one event does not mean a failure of the whole batch.
 Each failed case is separately logged into *CloudWatch*, while the rest are successfully submitted to Indicative.
-Any HTTP errors are also logged into *CloudWatch*. As of version `0.1`, there is no retry mechanism built-in.
+Any HTTP errors are also logged into *CloudWatch*. As of version `0.2.0`, there is no retry mechanism built-in.
