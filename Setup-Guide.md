@@ -50,11 +50,101 @@ Take a look at [this table][hosted-assets-table] to pick the right bucket name f
 
 ![Creating the Lambda - part 2](https://i.imgur.com/lQPlvMe.png)
 
-3. Below *Function code* settings you will find a section called *Environment variables*. In the first row, first
+3. Below *Function code* settings you will find a section called *Environment variables*. You need to use these environment variables to configure some additional settings for the relay, such as the the API key and filters.
+
+3.1. Setting up the API key
+
+In the first row, first
 column (the key) type `INDICATIVE_API_KEY`. In the second column (the value) paste your API Key obtained in
 the beginning of this guide.
 
 ![Creating the Lambda - part 3](https://i.imgur.com/H5ztjQs.png)
+
+3.2. Setting up filters
+
+The relay lets you configure the following filters:
+- `UNUSED_EVENTS`: events that will not be relayed to Indicative;
+- `UNUSED_ATOMIC_FIELDS`: fields of the [canonical](https://github.com/snowplow/snowplow/wiki/canonical-event-model) Snowplow event that will not be relayed to Indicative;
+- `UNUSED_CONTEXTS`: contexts whose fields will not be relayed to Indicative.
+
+Out of the box, the relay is configured to use the following defaults:
+
+| Unused events            | Unused atomic fields     | Unused contexts            |
+|--------------------------|--------------------------|----------------------------|
+| app_heartbeat            | etl_tstamp               | application_context        |
+| app_initialized          | collector_tstamp         | application_error          |
+| app_shutdown             | dvce_created_tstamp      | duplicate                  |
+| app_warning              | event                    | geolocation_context        |
+| create_event             | txn_id                   | instance_identity_document |
+| emr_job_failed           | name_tracker             | java_context               |
+| emr_job_started          | v_tracker                | jobflow_step_status        |
+| emr_job_status           | v_collector              | parent_event               |
+| emr_job_succeeded        | v_etl                    | performance_timing         |
+| incident                 | user_fingerprint         | timing                     |
+| incident_assign          | geo_latitude             |                            |
+| incident_notify_of_close | geo_longitude            |                            |
+| incident_notify_user     | ip_isp                   |                            |
+| job_update               | ip_organization          |                            |
+| load_failed              | ip_domain                |                            |
+| load_succeeded           | ip_netspeed              |                            |
+| page_ping                | page_urlscheme           |                            |
+| s3_notification_event    | page_urlport             |                            |
+| send_email               | page_urlquery            |                            |
+| send_message             | page_urlfragment         |                            |
+| storage_write_failed     | refr_urlscheme           |                            |
+| stream_write_failed      | refr_urlport             |                            |
+| task_update              | refr_urlquery            |                            |
+| wd_access_log            | refr_urlfragment         |                            |
+|                          | pp_xoffset_min           |                            |
+|                          | pp_xoffset_max           |                            |
+|                          | pp_yoffset_min           |                            |
+|                          | pp_yoffset_max           |                            |
+|                          | br_features_pdf          |                            |
+|                          | br_features_flash        |                            |
+|                          | br_features_java         |                            |
+|                          | br_features_director     |                            |
+|                          | br_features_quicktime    |                            |
+|                          | br_features_realplayer   |                            |
+|                          | br_features_windowsmedia |                            |
+|                          | br_features_gears        |                            |
+|                          | br_features_silverlight  |                            |
+|                          | br_cookies               |                            |
+|                          | br_colordepth            |                            |
+|                          | br_viewwidth             |                            |
+|                          | br_viewheight            |                            |
+|                          | dvce_ismobile            |                            |
+|                          | dvce_screenwidth         |                            |
+|                          | dvce_screenheight        |                            |
+|                          | doc_charset              |                            |
+|                          | doc_width                |                            |
+|                          | doc_height               |                            |
+|                          | tr_currency              |                            |
+|                          | mkt_clickid              |                            |
+|                          | etl_tags                 |                            |
+|                          | dvce_sent_tstamp         |                            |
+|                          | refr_domain_userid       |                            |
+|                          | refr_device_tstamp       |                            |
+|                          | derived_tstamp           |                            |
+|                          | event_vendor             |                            |
+|                          | event_name               |                            |
+|                          | event_format             |                            |
+|                          | event_version            |                            |
+|                          | event_fingerprint        |                            |
+|                          | true_tstamp              |                            |
+
+To change the defaults, you can pass in your own lists of events, atomic fields or contexts to be filtered out. For example:
+
+| Environment variable key | Environment variable value        |
+|--------------------------|-----------------------------------|
+| UNUSED_EVENTS            | page_ping,file_download           |
+| UNUSED_ATOMIC_FIELDS     | name_tracker,event_vendor         |
+| UNUSED_CONTEXTS          | performance_timing,client_context |
+
+Similarly to setting up the API key, the first column (key) needs to be set to the specified environment variable name in ALLCAPS. The second column (value) is your own list as a comma-separated string with no intervals.
+
+If you only specify the environment variable name but do not provide a list of values, then nothing will be filtered out.
+
+If you do not set any of the environment variables, the defaults will be used.
 
 4. Scroll down a bit and take a look at the *Basic settings* box. There you can set memory and timeout limits for
 the Lambda. We recommend setting 256 MB of memory or higher (on AWS Lambda the CPU performance scales linearly with the amount of memory). The timeout should be set quite high - we recommend one and half minute - because of so-called *JVM cold starts*. The cold starts happen when the Lambda function is invoked for the first time on a new instance and it can take a significant amount of time.
