@@ -106,5 +106,19 @@ to both read and write the events in batches. You can set the maximum batch size
 ### Error handling
 
 During mapping of events into Indicative event format, a failure of one event does not mean a failure of the whole batch.
+
 Each failed case is separately logged into *CloudWatch*, while the rest are successfully submitted to Indicative.
 Any HTTP errors are also logged into *CloudWatch*. As of version `0.2.0`, there is no retry mechanism built-in.
+
+### Filtering
+
+There are three ways in which you can filter the stream of data going to Indicative:
+- filter out specific events.
+- filter out specific canonical event fields
+- filter out specific context fields.
+
+With the first filter, the whole line of data containing the event will be dropped.
+
+With the second filter, only specified fields of the canonical Snowplow event will be removed and the rest of the data for the event will be relayed.
+
+With the third filter, all the fields belonging to the specified context(s) will be removed and the rest of the data for the event will be relayed.
