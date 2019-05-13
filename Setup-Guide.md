@@ -140,7 +140,7 @@ To change the defaults, you can pass in your own lists of events, atomic fields 
 | UNUSED_ATOMIC_FIELDS     | name_tracker,event_vendor         |
 | UNUSED_CONTEXTS          | performance_timing,client_context |
 
-Similarly to setting up the API key, the first column (key) needs to be set to the specified environment variable name in ALLCAPS. The second column (value) is your own list as a comma-separated string with no intervals.
+Similarly to setting up the API key, the first column (key) needs to be set to the specified environment variable name in ALLCAPS. The second column (value) is your own list as a comma-separated string with no spaces.
 
 If you only specify the environment variable name but do not provide a list of values, then nothing will be filtered out.
 
