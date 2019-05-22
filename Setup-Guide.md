@@ -45,7 +45,7 @@ have created in the previous part of the guide. Click *Create function*.
 
 2. The Lambda has been created, although it does not do anything yet. We need to provide the code and configure the function. Take a look at the *Function code* box. In the *Handler* textbox paste: `com.snowplowanalytics.indicative.LambdaHandler::recordHandler`
 
-    From the *Code entry type* dropdown pick *Upload a file from Amazon S3*. A textbox labeled *S3 Link URL* will appear. We are hosting the code through our [hosted assets][hosted-assets]. You will need to choose the S3 bucket in the same region as your AWS Lambda function, for example if your Lambda is `us-east-1` region, paste the following URL: `s3://snowplow-hosted-assets-us-east-1/relays/indicative/indicative-relay-0.2.0.jar` in the textbox.
+    From the *Code entry type* dropdown pick *Upload a file from Amazon S3*. A textbox labeled *S3 Link URL* will appear. We are hosting the code through our [hosted assets][hosted-assets]. You will need to choose the S3 bucket in the same region as your AWS Lambda function, for example if your Lambda is `us-east-1` region, paste the following URL: `s3://snowplow-hosted-assets-us-east-1/relays/indicative/indicative-relay-0.3.0.jar` in the textbox.
 Take a look at [this table][hosted-assets-table] to pick the right bucket name for your region.
 
 ![Creating the Lambda - part 2](https://i.imgur.com/lQPlvMe.png)
