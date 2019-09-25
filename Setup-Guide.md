@@ -148,7 +148,7 @@ If you do not set any of the environment variables, the defaults will be used.
 
 3.3. Setting up the Indicative API URI
 
-By default, the relay uses the standard URI: https://api.indicative.com/service/event. To change that, you can set the `INDICATIVE_URI` environment variable.
+By default, the relay uses the standard URI. To change that, you can set the `INDICATIVE_URI` environment variable.
 
 4. Scroll down a bit and take a look at the *Basic settings* box. There you can set memory and timeout limits for
 the Lambda. We recommend setting 256 MB of memory or higher (on AWS Lambda the CPU performance scales linearly with the amount of memory). The timeout should be set quite high - we recommend one and half minute - because of so-called *JVM cold starts*. The cold starts happen when the Lambda function is invoked for the first time on a new instance and it can take a significant amount of time.
