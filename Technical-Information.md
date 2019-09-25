@@ -88,32 +88,30 @@ It would be transformed into the following Indicative event:
         "ua_parser_context_useragentPatch": "3396",
         "ua_parser_context_useragentVersion": "Chrome 67.0.3396",
         "ua_parser_context_osFamily": "Windows 7",
-        "ua_parser_context_osMajor": null,
-        "ua_parser_context_osMinor": null,
-        "ua_parser_context_osPatch": null,
-        "ua_parser_context_osPatchMinor": null,
         "ua_parser_context_osVersion": "Windows 7",
         "ua_parser_context_deviceFamily": "Other"  
     }
  }
 ```
 
+As the example shows, any `null` values in the original event get removed, to make the corresponding Indicative event as compact as possible.
+
 ### Batching
 
 The Lambda does not process the records one by one. Instead, it uses features of Kinesis and Indicative REST API
-to both read and write the events in batches. You can set the maximum batch size when creating the function. Note that there is no minimum batch size, so the lambda can be triggered with less records than configured.
+to both read and write the events in batches. You can set the maximum batch size when creating the function. There is no minimum batch size, so the lambda can be triggered with fewer records than configured.
 
 ### Error handling
 
 During mapping of events into Indicative event format, a failure of one event does not mean a failure of the whole batch.
 
 Each failed case is separately logged into *CloudWatch*, while the rest are successfully submitted to Indicative.
-Any HTTP errors are also logged into *CloudWatch*. As of version `0.2.0`, there is no retry mechanism built-in.
+Any HTTP errors are also logged into *CloudWatch*. As of version `0.4.0`, there is no retry mechanism built in.
 
 ### Filtering
 
 There are three ways in which you can filter the stream of data going to Indicative:
-- filter out specific events.
+- filter out specific events
 - filter out specific canonical event fields
 - filter out specific context fields.
 
